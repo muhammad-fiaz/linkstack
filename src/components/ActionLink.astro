@@ -1,0 +1,89 @@
+---
+import Icon from "@/components/Icon.astro"
+import { isExternalHref } from "@/data/links"
+import { cn } from "@/lib/utils"
+import type { ActionLink } from "@/types/links"
+
+interface Props {
+  link: ActionLink
+}
+
+const { link } = Astro.props
+const external = isExternalHref(link.href)
+---
+
+<a
+  href={link.href}
+  {...(external
+    ? { target: "_blank", rel: "noopener noreferrer external" }
+    : {})}
+  class={cn(
+    "link-card group relative flex h-full items-start gap-4 overflow-hidden rounded-2xl border p-4 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 sm:p-5",
+    link.featured
+      ? "border-primary/30 bg-accent shadow-sm shadow-primary/5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"
+      : "border-border/70 bg-card hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/[0.04]",
+  )}
+>
+  {
+    link.featured && (
+      <span
+        class="absolute inset-y-5 left-0 w-0.5 rounded-r-full bg-primary/70"
+        aria-hidden="true"
+      />
+    )
+  }
+
+  <span
+    class={cn(
+      "relative grid size-11 shrink-0 place-items-center rounded-xl border transition-[background-color,border-color,color,scale] duration-300 ease-out",
+      link.featured
+        ? "border-primary/20 bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+        : "border-border/60 bg-muted/60 text-muted-foreground group-hover:border-primary/25 group-hover:bg-primary/10 group-hover:text-primary",
+    )}
+  >
+    <Icon name={link.icon} class="size-5" />
+  </span>
+
+  <span class="relative min-w-0 flex-1">
+    <span class="block text-[0.95rem] font-semibold tracking-tight text-foreground">
+      {link.title}{external && <span class="sr-only"> (opens in a new tab)</span>}
+    </span>
+    <span class="mt-1 block text-sm leading-relaxed text-pretty text-muted-foreground">
+      {link.description}
+    </span>
+  </span>
+
+  {
+    external && (
+      <Icon
+        name="arrowUpRight"
+        class="relative mt-0.5 size-4 shrink-0 text-muted-foreground/50 transition duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+      />
+    )
+  }
+</a>
+
+<style>
+  .link-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      120% 100% at 0% 0%,
+      color-mix(in oklab, var(--primary) 9%, transparent),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+
+  .link-card:hover::before {
+    opacity: 1;
+  }
+
+  .link-card:focus-visible::before {
+    opacity: 1;
+  }
+</style>

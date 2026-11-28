@@ -1,0 +1,37 @@
+---
+import Icon from "@/components/Icon.astro"
+import type { SocialLink } from "@/types/links"
+
+interface Props {
+  link: SocialLink
+}
+
+const { link } = Astro.props
+---
+
+<a
+  href={link.href}
+  target="_blank"
+  rel="noopener noreferrer external me"
+  title={`${link.title} (${link.description})`}
+  class="group relative flex h-full items-center gap-2.5 overflow-hidden rounded-xl border border-border/70 bg-card p-2.5 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out hover:border-primary/30 hover:shadow-md hover:shadow-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 sm:gap-3 sm:p-3"
+>
+  <span
+    class="grid size-8 shrink-0 place-items-center rounded-lg border border-border/60 bg-muted/60 text-muted-foreground transition-colors duration-300 group-hover:border-primary/25 group-hover:bg-primary/10 group-hover:text-primary sm:size-9"
+  >
+    <Icon name={link.icon} class="size-4 sm:size-[17px]" />
+  </span>
+
+  <span class="min-w-0 flex-1">
+    <span
+      class="block truncate text-[0.82rem] font-medium tracking-tight text-foreground sm:text-sm"
+    >
+      {link.title}<span class="sr-only"> (opens in a new tab)</span>
+    </span>
+  </span>
+
+  <Icon
+    name="arrowUpRight"
+    class="size-3.5 shrink-0 text-muted-foreground/40 transition duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+  />
+</a>

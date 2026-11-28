@@ -1,0 +1,69 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  Globe,
+  Heart,
+  IdCard,
+  Link,
+  Mail,
+  Rocket,
+  type AstroComponent,
+} from "@lucide/astro"
+
+import { brandIconPaths } from "@/data/icons"
+import type {
+  BrandIconName,
+  IconName,
+  LucideIconName,
+} from "@/types/icon"
+
+interface Props {
+  name: IconName
+  class?: string
+  strokeWidth?: number
+}
+
+const { name, class: className = "size-5", strokeWidth = 1.75 } = Astro.props
+
+const lucideIcons = {
+  heart: Heart,
+  globe: Globe,
+  rocket: Rocket,
+  mail: Mail,
+  idCard: IdCard,
+  clock: Clock,
+  arrowUpRight: ArrowUpRight,
+  arrowRight: ArrowRight,
+  link: Link,
+} satisfies Record<LucideIconName, AstroComponent>
+
+const brandPath =
+  name in brandIconPaths ? brandIconPaths[name as BrandIconName] : null
+const LucideIcon = brandPath ? null : lucideIcons[name as LucideIconName]
+---
+
+{
+  brandPath ? (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={brandPath} />
+    </svg>
+  ) : (
+    LucideIcon && (
+      <LucideIcon
+        class={className}
+        stroke-width={strokeWidth}
+        aria-hidden="true"
+        focusable="false"
+      />
+    )
+  )
+}

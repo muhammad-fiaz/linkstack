@@ -1,0 +1,93 @@
+---
+import ActionLink from "@/components/ActionLink.astro"
+import Background from "@/components/Background.astro"
+import Footer from "@/components/Footer.astro"
+import ProfileHeader from "@/components/ProfileHeader.astro"
+import SectionHeading from "@/components/SectionHeading.astro"
+import SiteHeader from "@/components/SiteHeader.astro"
+import SocialLink from "@/components/SocialLink.astro"
+import { exploreLinks, socialLinks, supportLinks } from "@/data/links"
+import { profile } from "@/data/profile"
+import BaseLayout from "@/layouts/baselayout.astro"
+---
+
+<BaseLayout>
+  <Background />
+  <SiteHeader />
+
+  <div
+    class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
+  >
+    <main
+      id="main"
+      class="grid grid-cols-1 gap-10 pt-6 pb-4 sm:gap-12 sm:pt-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12 lg:pt-12 xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-16"
+    >
+      <div
+        class="mx-auto w-full max-w-xl lg:sticky lg:top-24 lg:mx-0 lg:max-w-none lg:self-start"
+      >
+        <ProfileHeader profile={profile} />
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-10 sm:gap-12 lg:gap-14">
+        <section aria-labelledby="support-heading" class="flex flex-col gap-4">
+          <SectionHeading
+            id="support-heading"
+            eyebrow="Support"
+            title="Back the work"
+          />
+          <div class="grid gap-3">
+            {
+              supportLinks.map((link) => (
+                <ActionLink link={link} />
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="explore-heading" class="flex flex-col gap-4">
+          <SectionHeading
+            id="explore-heading"
+            eyebrow="Explore"
+            title="Projects, profiles & activity"
+          />
+          <div class="grid gap-3 sm:grid-cols-2">
+            {
+              exploreLinks.map((link) => (
+                <ActionLink link={link} />
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="connect-heading" class="flex flex-col gap-4">
+          <SectionHeading
+            id="connect-heading"
+            eyebrow="Connect"
+            title="Find me online"
+          />
+          <div
+            class="connect-grid grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:gap-3"
+          >
+            {
+              socialLinks.map((link) => (
+                <SocialLink link={link} />
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+  /* A lone trailing social card stretches across the two-column mobile grid
+     instead of leaving a half-empty row. */
+  @media (min-width: 360px) and (max-width: 639.98px) {
+    .connect-grid > :global(:last-child:nth-child(odd)) {
+      grid-column: span 2;
+    }
+  }
+</style>

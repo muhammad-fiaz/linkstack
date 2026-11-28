@@ -1,0 +1,40 @@
+---
+import Icon from "@/components/Icon.astro"
+import ThemeToggle from "@/components/react/ThemeToggle"
+import { profile } from "@/data/profile"
+---
+
+<header class="site-header sticky top-0 z-40">
+  <div class="site-header-inner backdrop-blur-xl">
+    <div
+      class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8"
+    >
+      <nav aria-label="Breadcrumb" class="min-w-0">
+        <ol class="flex items-center gap-2 text-xs sm:gap-2.5 sm:text-sm">
+          <li class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15"
+              aria-hidden="true"
+            >
+              <Icon name="link" class="size-3.5" />
+            </span>
+            <span class="truncate font-medium tracking-tight text-foreground">
+              {profile.name}
+            </span>
+          </li>
+          <li class="text-muted-foreground/35" aria-hidden="true">/</li>
+          <li>
+            <span
+              aria-current="page"
+              class="rounded-full bg-muted/70 px-2.5 py-1 text-[0.72rem] font-medium text-foreground sm:text-xs"
+            >
+              Links
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

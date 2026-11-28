@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string
+  eyebrow: string
+  title: string
+}
+
+const { id, eyebrow, title } = Astro.props
+---
+
+<div class="flex items-end justify-between gap-4">
+  <div>
+    <div class="flex items-center gap-2.5">
+      <span class="h-px w-5 bg-primary/50" aria-hidden="true"></span>
+      <p
+        class="text-[0.68rem] font-semibold tracking-[0.16em] text-primary uppercase"
+      >
+        {eyebrow}
+      </p>
+    </div>
+    <h2
+      id={id}
+      class="mt-2 text-xl font-semibold tracking-[-0.025em] sm:text-2xl"
+    >
+      {title}
+    </h2>
+  </div>
+  <slot name="action" />
+</div>

@@ -1,10 +1,9 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/63712592-53fc-4fba-97d3-2f3677d69c65" alt="preview" width="700"/>
+  <img src="./public/og.png" alt="Muhammad Fiaz links preview" width="700"/>
 </p>
 <h1 align="center">LinkStack</h1>
 
 <p align="center">
-  <!-- GitHub -->
   <a href="https://github.com/muhammad-fiaz/linkstack/stargazers">
     <img src="https://img.shields.io/github/stars/muhammad-fiaz/linkstack?style=for-the-badge&logo=github" alt="GitHub Stars"/>
   </a>
@@ -12,10 +11,7 @@
     <img src="https://img.shields.io/github/forks/muhammad-fiaz/linkstack?style=for-the-badge&logo=github" alt="GitHub Forks"/>
   </a>
   <a href="https://github.com/muhammad-fiaz/linkstack/issues">
-    <img src="https://img.shields.io/github/issues/muhammad-fiaz/linkstack?style=for-the-badge&logo=github" alt="Issues"/>
-  </a>
-  <a href="https://github.com/muhammad-fiaz/linkstack/pulls">
-    <img src="https://img.shields.io/github/issues-pr/muhammad-fiaz/linkstack?style=for-the-badge&logo=github" alt="Pull Requests"/>
+    <img src="https://img.shields.io/github/issues/muhammad-fiaz/linkstack?style=for-the-badge" alt="Issues"/>
   </a>
   <a href="https://github.com/muhammad-fiaz/linkstack/blob/main/LICENSE">
     <img src="https://img.shields.io/github/license/muhammad-fiaz/linkstack?style=for-the-badge" alt="License"/>
@@ -23,73 +19,102 @@
   <a href="https://github.com/muhammad-fiaz">
     <img src="https://img.shields.io/badge/Author-Muhammad%20Fiaz-blue?style=for-the-badge" alt="Author"/>
   </a>
-  <img src="https://img.shields.io/github/repo-size/muhammad-fiaz/linkstack?style=for-the-badge" alt="Repo Size"/>
-  <img src="https://img.shields.io/github/languages/top/muhammad-fiaz/linkstack?style=for-the-badge" alt="Top Language"/>
-  <img src="https://img.shields.io/github/last-commit/muhammad-fiaz/linkstack?style=for-the-badge" alt="Last Commit"/>
-  <img src="https://img.shields.io/github/contributors/muhammad-fiaz/linkstack?style=for-the-badge" alt="Contributors"/>
-  <img src="https://img.shields.io/badge/Open%20Source-❤-red?style=for-the-badge" alt="Open Source"/>
-  <img src="https://img.shields.io/badge/Platform-GitHub-black?style=for-the-badge&logo=github" alt="Platform"/>
 </p>
 
+**LinkStack** is a fast, accessible "link in bio" page for Muhammad Fiaz. It
+collects every important link (projects, profiles, and ways to support the
+work) on a single, polished landing page.
 
-**Linkstack** is a self-hosted, customizable "link in bio" solution inspired by Linktree. Organize and share all your important links—portfolio, social profiles, donation pages, and more—on a single, beautifully designed landing page using your own domain.
+Built with **Astro**, a single **React 19** island, **TypeScript**,
+**Tailwind CSS v4**, and **shadcn/ui**. Every page is rendered to static HTML,
+and the theme toggle is the only hydrated React component, so the content stays
+usable without JavaScript.
 
-This project is built with **vanilla TypeScript** and **TailwindCSS** for maximum simplicity, speed, and flexibility. No frameworks, no dependencies—just modern web standards.
+## Highlights
 
-## Features
+- Static-first Astro rendering with one small React island (theme toggle)
+- Split desktop layout with a sticky profile panel that becomes a single
+  centered column on mobile
+- Light and dark themes with no flash on load, OS detection on first visit, and
+  a persisted choice via Zustand
+- Semantic, keyboard-friendly markup with skip link, focus rings, and
+  reduced-motion support
+- Zod-validated profile and link data at build time (`astro/zod`)
+- Official Lucide icons (`@lucide/astro` and `lucide-react`) plus brand marks
+  from Simple Icons
+- SEO ready: canonical URL, Open Graph, Twitter cards, JSON-LD, sitemap, RSS,
+  robots, web manifest, and generated icons
+- AI discovery ready: `llms.txt`, AI catalog, and WebMCP manifest
+- Deployed to GitHub Pages at
+  [muhammad-fiaz.github.io/links](https://muhammad-fiaz.github.io/links/)
 
-- 🚀 **Self-hosted:** Run entirely on your own infrastructure—no third-party limitations.
-- 🔗 **Unlimited Links:** Add as many links as you need.
-- 🎨 **Customizable Design:** Personalize the look and branding to match your style.
-- 🌐 **Custom Domain:** Use your own domain or subdomain (like `links.yourdomain.com`).
-- ⚡ **Fast & Lightweight:** Loads instantly, with no ads or tracking.
-- 🛡️ **Privacy-first:** You control your data, with no analytics or profiling unless you add it.
-- 🛠️ **Built with:** Vanilla TypeScript & TailwindCSS
+## Design
 
-## Installation
+Above the `lg` breakpoint the page uses a split layout: a sticky profile
+panel sits beside the Support, Explore, and Connect sections. Below that it
+becomes one column. Surfaces are solid, the teal accent is limited to primary
+actions, section labels, and the Support card, and movement is disabled when
+the visitor prefers reduced motion.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/muhammad-fiaz/linkstack.git
-   cd linkstack
-   ```
+## Project structure
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```text
+src/
+  components/          # Astro UI + the React theme island
+  data/                # Profile, links, and icon paths
+  types/               # Shared TypeScript types
+  validations/         # Zod schemas
+  layouts/             # Base HTML/SEO shell
+  pages/               # Routes
+  stores/              # Zustand theme state
+  styles/              # Tailwind v4 theme tokens and base styles
+  site.config.ts       # Site URL, base path, repository metadata
+public/                # Icons, OG image, manifest, robots.txt, RSS, AI files
+```
 
-3. **Build Tailwind CSS and TypeScript:**
-   ```bash
-   npm run build
-   ```
-   > This will compile your TypeScript and process your CSS using Tailwind.
+## Development
 
-4. **Customize your links:**
-   - Edit `src/data/links.ts` or wherever your links data is stored.
-   - Customize the design in the main HTML/TS files as needed.
+Requires **Bun** and **Node.js 22.23.4** or newer.
 
-5. **Preview locally:**
-   ```bash
-   npm run preview
-   ```
-   Or simply open `dist/index.html` in your browser after the build.
+```bash
+bun install
+bun dev        # start the dev server
+bun run build  # lint, build to dist/, and check formatting
+bun run preview
+```
 
-## Usage
+Other scripts:
 
-- **Deploy the `dist/` folder** to any static host (Cloudflare Pages, Vercel, Netlify, GitHub Pages, etc.).
-- Point your custom domain or subdomain (e.g., `links.yourdomain.com`) to your deployment.
-- Update your social media bios with your custom Linkstack URL!
+```bash
+bun run typecheck  # tsc --noEmit
+bun run lint       # lint
+bun run format     # format
+```
 
-## Why use Linkstack?
+## Customizing
 
-Unlike commercial link-in-bio services, Linkstack gives you:
-- **Full control** over your landing page and data
-- **No monthly fees**
-- **No ads or external branding**
-- **Open source flexibility**—extend and adapt as you wish
+- **Profile:** edit `src/data/profile.ts` (validated by
+  `src/validations/profile.ts`).
+- **Links:** edit the arrays in `src/data/links.ts`; schema validation rejects
+  non-HTTPS URLs, invalid `mailto:` links, duplicates, and unknown icons.
+- **Site metadata:** update `src/site.config.ts` and `astro.config.mjs`.
+- **Colors and design tokens:** edit the tokens in `src/styles/global.css`.
+
+> The site is configured for a project page at `/links`. If you host it at a
+> different path or domain, update `site` and `base` in `astro.config.mjs`,
+> `src/site.config.ts`, and `public/manifest.webmanifest`.
+
+## Deployment
+
+Pushes to `main` deploy automatically through the GitHub Actions workflow in
+`.github/workflows/deploy.yml`. Enable **GitHub Pages → Build and deployment →
+GitHub Actions** in the repository settings.
+
+`public/.nojekyll` is required. GitHub Pages runs Jekyll by default, and Jekyll
+ignores files and folders whose names start with an underscore. Astro emits its
+compiled assets into `_astro`, so without `.nojekyll` GitHub Pages would skip
+those files and the site would load without CSS or JavaScript. Do not remove it.
 
 ## License
 
-This project is licensed under the MIT License.
-For more details, see the [LICENSE](LICENSE) file.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

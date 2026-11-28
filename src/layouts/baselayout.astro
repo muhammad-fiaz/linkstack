@@ -1,0 +1,252 @@
+---
+import "../styles/global.css"
+
+import { siteConfig } from "@/site.config"
+import { profile } from "@/data/profile"
+import { withBase } from "@/lib/paths"
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = profile.siteTitle,
+  description = profile.siteDescription,
+} = Astro.props
+
+const canonicalURL = new URL(withBase("/"), Astro.site ?? siteConfig.url)
+const ogImage = new URL(withBase("/og.png"), Astro.site ?? siteConfig.url)
+
+const socialProfiles = [
+  "https://github.com/muhammad-fiaz",
+  "https://www.linkedin.com/in/muhammad-fiaz-",
+  "https://x.com/muhammadfiaz_",
+  "https://www.youtube.com/@muhammad_fiaz",
+  "https://www.instagram.com/muhammadfiaz.co",
+  "https://www.facebook.com/TheMuhammadFiaz",
+  "https://www.threads.com/@muhammadfiaz.co",
+  "https://dribbble.com/muhammadfiaz",
+  "https://www.behance.net/muhammad-fiaz/",
+  "https://bsky.app/profile/muhammadfiaz.bsky.social",
+  "https://mastodon.social/@muhammadfiaz",
+  "https://orcid.org/0009-0001-5935-7878",
+  "https://wakatime.com/@muhammadfiaz",
+]
+
+const pageUrl = canonicalURL.href
+const personId = `${pageUrl}#person`
+const websiteId = `${pageUrl}#website`
+const pageId = `${pageUrl}#webpage`
+const breadcrumbId = `${pageUrl}#breadcrumb`
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: pageUrl,
+      name: profile.siteName,
+      description: profile.siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": pageId,
+      url: pageUrl,
+      name: profile.siteTitle,
+      description: profile.siteDescription,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      mainEntity: { "@id": personId },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: ogImage.href,
+        width: 1200,
+        height: 630,
+      },
+      breadcrumb: { "@id": breadcrumbId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      givenName: "Muhammad",
+      familyName: "Fiaz",
+      url: siteConfig.authorUrl,
+      mainEntityOfPage: { "@id": pageId },
+      image: {
+        "@type": "ImageObject",
+        url: profile.avatarUrl,
+        width: 460,
+        height: 460,
+      },
+      email: `mailto:${profile.email}`,
+      jobTitle: "Founder & Full-Stack Developer",
+      description: profile.siteDescription,
+      sameAs: socialProfiles,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteConfig.authorUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Links",
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <script
+      is:inline
+      define:vars={{ themeStorageKey: siteConfig.themeStorageKey }}
+    >
+      ;(() => {
+        let preference = "system"
+        try {
+          const raw = localStorage.getItem(themeStorageKey)
+          if (raw) {
+            const saved = JSON.parse(raw)?.state?.preference
+            if (saved === "light" || saved === "dark" || saved === "system") {
+              preference = saved
+            }
+          }
+        } catch {}
+        const theme =
+          preference === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : preference
+        const root = document.documentElement
+        root.classList.add(theme)
+        root.dataset.theme = theme
+        root.style.colorScheme = theme
+      })()
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+    <link
+      rel="sitemap"
+      type="application/xml"
+      title="Sitemap"
+      href={withBase("/sitemap-index.xml")}
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={profile.name} />
+
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link
+      rel="icon"
+      href={withBase("/favicon-32.png")}
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="apple-touch-icon"
+      href={withBase("/apple-touch-icon.png")}
+      sizes="180x180"
+    />
+    <link rel="manifest" href={withBase("/manifest.webmanifest")} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={profile.siteTitle}
+      href={withBase("/rss.xml")}
+    />
+    <link
+      rel="describedby"
+      type="text/plain"
+      href={withBase("/llms.txt")}
+      title="LLM site description"
+    />
+    <link
+      rel="ai-catalog"
+      type="application/ai-catalog+json"
+      href={withBase("/.well-known/ai-catalog.json")}
+      title="AI catalog"
+    />
+    <link
+      rel="mcp-manifest"
+      type="application/json"
+      href={withBase("/.well-known/webmcp.json")}
+      title="WebMCP manifest"
+    />
+    <script is:inline src={withBase("/scripts/webmcp.js")} defer></script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content={profile.siteName} />
+    <meta name="apple-mobile-web-app-title" content={profile.siteName} />
+    <meta
+      name="theme-color"
+      content="#faf9f6"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#161a1d"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={profile.siteTitle} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Muhammad" />
+    <meta property="profile:last_name" content="Fiaz" />
+    <meta property="profile:username" content="muhammadfiaz_" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={profile.twitterHandle} />
+    <meta name="twitter:creator" content={profile.twitterHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content={profile.siteTitle} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+
+    <slot name="head" />
+  </head>
+  <body id="top" class="relative min-h-dvh">
+    <a
+      href="#main"
+      class="sr-only rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

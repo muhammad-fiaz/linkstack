@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light dark;
+  accent-color: var(--primary);
+
+  --background-light: oklch(0.985 0.004 95);
+  --background-dark: oklch(0.16 0.011 225);
+  --foreground-light: oklch(0.21 0.014 240);
+  --foreground-dark: oklch(0.955 0.004 90);
+  --card-light: oklch(1 0 0);
+  --card-dark: oklch(0.205 0.013 225);
+  --card-foreground-light: var(--foreground-light);
+  --card-foreground-dark: var(--foreground-dark);
+  --popover-light: var(--card-light);
+  --popover-dark: var(--card-dark);
+  --popover-foreground-light: var(--foreground-light);
+  --popover-foreground-dark: var(--foreground-dark);
+  --primary-light: oklch(0.46 0.105 190);
+  --primary-dark: oklch(0.81 0.125 183);
+  --primary-foreground-light: oklch(0.99 0.002 90);
+  --primary-foreground-dark: oklch(0.18 0.025 190);
+  --secondary-light: oklch(0.96 0.006 200);
+  --secondary-dark: oklch(0.255 0.012 225);
+  --secondary-foreground-light: oklch(0.25 0.014 240);
+  --secondary-foreground-dark: oklch(0.955 0.004 90);
+  --muted-light: oklch(0.965 0.006 200);
+  --muted-dark: oklch(0.245 0.012 225);
+  --muted-foreground-light: oklch(0.47 0.014 245);
+  --muted-foreground-dark: oklch(0.73 0.012 220);
+  --accent-light: oklch(0.945 0.02 190);
+  --accent-dark: oklch(0.285 0.03 195);
+  --accent-foreground-light: oklch(0.29 0.035 190);
+  --accent-foreground-dark: oklch(0.93 0.01 190);
+  --destructive-light: oklch(0.58 0.22 27);
+  --destructive-dark: oklch(0.7 0.17 25);
+  --success-light: oklch(0.6 0.13 155);
+  --success-dark: oklch(0.74 0.14 155);
+  --border-light: oklch(0.9 0.007 210);
+  --border-dark: oklch(0.325 0.014 225);
+  --input-light: oklch(0.9 0.007 210);
+  --input-dark: oklch(0.36 0.014 225);
+  --ring-light: oklch(0.55 0.105 190);
+  --ring-dark: oklch(0.68 0.11 190);
+  --chart-1-light: oklch(0.58 0.12 190);
+  --chart-1-dark: oklch(0.78 0.12 185);
+  --chart-2-light: oklch(0.62 0.1 230);
+  --chart-2-dark: oklch(0.72 0.1 230);
+  --chart-3-light: oklch(0.65 0.11 140);
+  --chart-3-dark: oklch(0.75 0.11 140);
+  --chart-4-light: oklch(0.7 0.12 80);
+  --chart-4-dark: oklch(0.78 0.12 80);
+  --chart-5-light: oklch(0.62 0.16 25);
+  --chart-5-dark: oklch(0.72 0.15 25);
+  --radius: 0.75rem;
+
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  --card: var(--card-light);
+  --card-foreground: var(--card-foreground-light);
+  --popover: var(--popover-light);
+  --popover-foreground: var(--popover-foreground-light);
+  --primary: var(--primary-light);
+  --primary-foreground: var(--primary-foreground-light);
+  --secondary: var(--secondary-light);
+  --secondary-foreground: var(--secondary-foreground-light);
+  --muted: var(--muted-light);
+  --muted-foreground: var(--muted-foreground-light);
+  --accent: var(--accent-light);
+  --accent-foreground: var(--accent-foreground-light);
+  --destructive: var(--destructive-light);
+  --success: var(--success-light);
+  --border: var(--border-light);
+  --input: var(--input-light);
+  --ring: var(--ring-light);
+  --chart-1: var(--chart-1-light);
+  --chart-2: var(--chart-2-light);
+  --chart-3: var(--chart-3-light);
+  --chart-4: var(--chart-4-light);
+  --chart-5: var(--chart-5-light);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  --glow-primary: light-dark(
+    oklch(0.74 0.14 190 / 0.2),
+    oklch(0.62 0.13 190 / 0.2)
+  );
+  --glow-secondary: light-dark(
+    oklch(0.82 0.1 230 / 0.13),
+    oklch(0.6 0.12 255 / 0.14)
+  );
+  --glow-warm: light-dark(oklch(0.9 0.08 85 / 0.1), oklch(0.7 0.1 80 / 0.06));
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --card-foreground: light-dark(
+      var(--card-foreground-light),
+      var(--card-foreground-dark)
+    );
+    --popover: light-dark(var(--popover-light), var(--popover-dark));
+    --popover-foreground: light-dark(
+      var(--popover-foreground-light),
+      var(--popover-foreground-dark)
+    );
+    --primary: light-dark(var(--primary-light), var(--primary-dark));
+    --primary-foreground: light-dark(
+      var(--primary-foreground-light),
+      var(--primary-foreground-dark)
+    );
+    --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+    --secondary-foreground: light-dark(
+      var(--secondary-foreground-light),
+      var(--secondary-foreground-dark)
+    );
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --muted-foreground: light-dark(
+      var(--muted-foreground-light),
+      var(--muted-foreground-dark)
+    );
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-foreground: light-dark(
+      var(--accent-foreground-light),
+      var(--accent-foreground-dark)
+    );
+    --destructive: light-dark(
+      var(--destructive-light),
+      var(--destructive-dark)
+    );
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --input: light-dark(var(--input-light), var(--input-dark));
+    --ring: light-dark(var(--ring-light), var(--ring-dark));
+    --chart-1: light-dark(var(--chart-1-light), var(--chart-1-dark));
+    --chart-2: light-dark(var(--chart-2-light), var(--chart-2-dark));
+    --chart-3: light-dark(var(--chart-3-light), var(--chart-3-dark));
+    --chart-4: light-dark(var(--chart-4-light), var(--chart-4-dark));
+    --chart-5: light-dark(var(--chart-5-light), var(--chart-5-dark));
+  }
+}
+
+/* Older browsers that know color-scheme but not light-dark(): keep a usable
+   system-preference fallback and let the explicit toggle work too. */
+@supports not (color: light-dark(white, black)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --background: var(--background-dark);
+      --foreground: var(--foreground-dark);
+      --card: var(--card-dark);
+      --card-foreground: var(--card-foreground-dark);
+      --popover: var(--popover-dark);
+      --popover-foreground: var(--popover-foreground-dark);
+      --primary: var(--primary-dark);
+      --primary-foreground: var(--primary-foreground-dark);
+      --secondary: var(--secondary-dark);
+      --secondary-foreground: var(--secondary-foreground-dark);
+      --muted: var(--muted-dark);
+      --muted-foreground: var(--muted-foreground-dark);
+      --accent: var(--accent-dark);
+      --accent-foreground: var(--accent-foreground-dark);
+      --destructive: var(--destructive-dark);
+      --success: var(--success-dark);
+      --border: var(--border-dark);
+      --input: var(--input-dark);
+      --ring: var(--ring-dark);
+      --chart-1: var(--chart-1-dark);
+      --chart-2: var(--chart-2-dark);
+      --chart-3: var(--chart-3-dark);
+      --chart-4: var(--chart-4-dark);
+      --chart-5: var(--chart-5-dark);
+    }
+  }
+
+  html.dark {
+    --background: var(--background-dark);
+    --foreground: var(--foreground-dark);
+    --card: var(--card-dark);
+    --card-foreground: var(--card-foreground-dark);
+    --popover: var(--popover-dark);
+    --popover-foreground: var(--popover-foreground-dark);
+    --primary: var(--primary-dark);
+    --primary-foreground: var(--primary-foreground-dark);
+    --secondary: var(--secondary-dark);
+    --secondary-foreground: var(--secondary-foreground-dark);
+    --muted: var(--muted-dark);
+    --muted-foreground: var(--muted-foreground-dark);
+    --accent: var(--accent-dark);
+    --accent-foreground: var(--accent-foreground-dark);
+    --destructive: var(--destructive-dark);
+    --success: var(--success-dark);
+    --border: var(--border-dark);
+    --input: var(--input-dark);
+    --ring: var(--ring-dark);
+    --chart-1: var(--chart-1-dark);
+    --chart-2: var(--chart-2-dark);
+    --chart-3: var(--chart-3-dark);
+    --chart-4: var(--chart-4-dark);
+    --chart-5: var(--chart-5-dark);
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+/* Keep focused anchors and skip-link targets clear of the sticky header. */
+:root {
+  --header-height: 4rem;
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+/* State-aware sticky header. The stuck styling is a progressive enhancement:
+   browsers without scroll-state queries keep the normal sticky header. */
+.site-header {
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header-inner {
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+  background-color: color-mix(in oklab, var(--background) 78%, transparent);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-inner {
+    background-color: color-mix(in oklab, var(--background) 92%, transparent);
+    border-color: color-mix(in oklab, var(--border) 85%, transparent);
+    box-shadow: 0 18px 40px -32px
+      color-mix(in oklab, var(--foreground) 45%, transparent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

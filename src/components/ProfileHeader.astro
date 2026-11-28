@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets"
+
+import Icon from "@/components/Icon.astro"
+import type { Profile } from "@/types/profile"
+
+interface Props {
+  profile: Profile
+}
+
+const { profile } = Astro.props
+const mailto = `mailto:${profile.email}`
+---
+
+<header
+  class="profile-card relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6 text-center shadow-[0_24px_70px_-52px] shadow-foreground/35 sm:p-8 lg:p-7 lg:text-left xl:p-8"
+>
+  <span
+    class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+    aria-hidden="true"></span>
+  <span
+    class="pointer-events-none absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl lg:left-16 lg:translate-x-0"
+    aria-hidden="true"></span>
+
+  <p
+    class="relative inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1 text-[0.7rem] font-medium tracking-[0.01em] text-muted-foreground"
+  >
+    <span
+      class="size-1.5 rounded-full bg-success ring-2 ring-success/20"
+      aria-hidden="true"></span>
+    Open to collaborate
+  </p>
+
+  <div class="relative mx-auto mt-6 w-fit lg:mx-0">
+    <span
+      class="absolute -inset-2 rounded-full bg-gradient-to-br from-primary/35 via-primary/10 to-transparent blur-md"
+      aria-hidden="true"></span>
+    <Image
+      src={profile.avatarUrl}
+      alt={profile.avatarAlt}
+      width={288}
+      height={288}
+      format="webp"
+      quality={84}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      class="relative size-24 rounded-full border border-white/10 bg-muted object-cover shadow-xl shadow-primary/10 ring-2 ring-primary/20 sm:size-28"
+    />
+  </div>
+
+  <h1
+    class="relative mt-5 text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-4xl lg:text-[2.1rem] xl:text-[2.3rem]"
+  >
+    {profile.name}
+  </h1>
+  <p
+    class="relative mt-2 max-w-lg text-sm font-medium text-pretty text-muted-foreground sm:text-base lg:max-w-none"
+  >
+    {profile.role}
+  </p>
+  <p
+    class="relative mt-3 max-w-md text-sm leading-relaxed text-pretty text-muted-foreground lg:max-w-none"
+  >
+    {profile.intro}
+  </p>
+
+  <a
+    href={mailto}
+    class="group relative mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[background-color,box-shadow,translate] duration-300 ease-out hover:shadow-lg hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
+  >
+    <Icon name="mail" class="size-4" />
+    Get in touch
+    <Icon
+      name="arrowRight"
+      class="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+    />
+  </a>
+</header>

@@ -1,0 +1,139 @@
+---
+// Purely decorative ambience. CSS paints every layer so there is no runtime
+// JavaScript and no animation to pause.
+---
+
+<div class="site-background" aria-hidden="true">
+  <div class="site-background__grid"></div>
+  <div class="site-background__glow site-background__glow--primary"></div>
+  <div class="site-background__glow site-background__glow--secondary"></div>
+  <div class="site-background__glow site-background__glow--warm"></div>
+  <div class="site-background__vignette"></div>
+</div>
+
+<style>
+  .site-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--background);
+  }
+
+  .site-background::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -26rem;
+    height: 46rem;
+    background: radial-gradient(
+      ellipse 62% 58% at 50% 0%,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent 72%
+    );
+  }
+
+  .site-background::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 38%, transparent),
+      transparent
+    );
+    opacity: 0.55;
+  }
+
+  .site-background__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+    mask-image: radial-gradient(
+      ellipse 72% 52% at 50% 0%,
+      #000 6%,
+      transparent 76%
+    );
+    opacity: 0.7;
+  }
+
+  .site-background__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .site-background__glow--primary {
+    width: 46rem;
+    height: 46rem;
+    top: -20rem;
+    left: 50%;
+    translate: -50% 0;
+    background: radial-gradient(
+      circle at center,
+      var(--glow-primary) 0%,
+      transparent 68%
+    );
+  }
+
+  .site-background__glow--secondary {
+    width: 38rem;
+    height: 38rem;
+    top: 22%;
+    right: -18rem;
+    background: radial-gradient(
+      circle at center,
+      var(--glow-secondary) 0%,
+      transparent 70%
+    );
+  }
+
+  .site-background__glow--warm {
+    width: 30rem;
+    height: 30rem;
+    bottom: -14rem;
+    left: -14rem;
+    background: radial-gradient(
+      circle at center,
+      var(--glow-warm) 0%,
+      transparent 70%
+    );
+  }
+
+  .site-background__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 90% 70% at 50% 30%,
+      transparent 55%,
+      color-mix(in oklab, var(--background) 70%, transparent) 100%
+    );
+    opacity: 0.35;
+  }
+
+  html.light .site-background__glow {
+    opacity: 0.85;
+  }
+
+  html.dark .site-background__glow {
+    opacity: 1;
+  }
+
+  html.dark .site-background__grid {
+    opacity: 0.55;
+  }
+</style>

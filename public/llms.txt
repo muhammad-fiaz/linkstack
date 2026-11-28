@@ -1,0 +1,57 @@
+# Muhammad Fiaz Links
+
+> Personal link hub for Muhammad Fiaz, a founder and full-stack developer building scalable software, developer tools, and modern web applications.
+
+Canonical page: https://muhammad-fiaz.github.io/links/
+Author website: https://muhammadfiaz.com
+Contact: contact@muhammadfiaz.com
+
+## About
+
+Muhammad Fiaz is a founder, full-stack developer, and open source maintainer. He works across TypeScript, Rust, Zig, Python, and Go, and builds developer tools, AI systems, and modern web applications. He is open to collaborating on ambitious projects.
+
+## Pages
+
+- [Links](https://muhammad-fiaz.github.io/links/): Support, explore, and social links in one page.
+- [Structured link data](https://muhammad-fiaz.github.io/links/links.json): Machine-readable profile and link list.
+
+## Explore
+
+- [Portfolio](https://muhammadfiaz.com): My personal portfolio.
+- [Website](https://muhammad-fiaz.github.io): Visit my website.
+- [ORCID](https://orcid.org/0009-0001-5935-7878)
+- [WakaTime](https://wakatime.com/@muhammadfiaz)
+
+## Support
+
+- [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz)
+
+## Social
+
+- [GitHub](https://github.com/muhammad-fiaz)
+- [LinkedIn](https://www.linkedin.com/in/muhammad-fiaz-)
+- [X](https://x.com/muhammadfiaz_)
+- [YouTube](https://www.youtube.com/@muhammad_fiaz)
+- [Instagram](https://www.instagram.com/muhammadfiaz.co)
+- [Facebook](https://www.facebook.com/TheMuhammadFiaz)
+- [Threads](https://www.threads.com/@muhammadfiaz.co)
+- [Dribbble](https://dribbble.com/muhammadfiaz)
+- [Behance](https://www.behance.net/muhammad-fiaz/)
+- [Bluesky](https://bsky.app/profile/muhammadfiaz.bsky.social)
+- [Mastodon](https://mastodon.social/@muhammadfiaz)
+
+## Agent discovery
+
+- AI catalog: https://muhammad-fiaz.github.io/links/.well-known/ai-catalog.json
+- WebMCP manifest: https://muhammad-fiaz.github.io/links/.well-known/webmcp.json
+- RSS feed: https://muhammad-fiaz.github.io/links/rss.xml
+- Sitemap: https://muhammad-fiaz.github.io/links/sitemap-index.xml
+- Structured data: https://muhammad-fiaz.github.io/links/links.json
+- Repository: https://github.com/muhammad-fiaz/linkstack
+
+## Notes
+
+This site is static, read-only, and has no accounts or private data. Public links only. The source follows the repository guidance in `.agents/skills`:
+
+- `.agents/skills/modern-web-guidance`: current HTML, CSS, accessibility, theming, and agent discovery guidance.
+- `.agents/skills/shadcn`: component, design system, and registry conventions.
