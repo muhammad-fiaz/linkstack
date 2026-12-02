@@ -13,5 +13,7 @@ export const profile: Profile = profileSchema.parse({
   siteTitle: "Muhammad Fiaz | Links, projects & profiles",
   siteDescription:
     "Links to Muhammad Fiaz: founder and full-stack developer building scalable software, developer tools, and modern web applications.",
+  aiSummary:
+    "Muhammad Fiaz is a founder, full-stack developer, and open source maintainer. He works across TypeScript, Rust, Zig, Python, and Go, building developer tools, AI systems, and modern web applications. He is open to collaborating on ambitious projects.",
   twitterHandle: "@muhammadfiaz_",
 })

@@ -26,9 +26,9 @@ collects every important link (projects, profiles, and ways to support the
 work) on a single, polished landing page.
 
 Built with **Astro**, a single **React 19** island, **TypeScript**,
-**Tailwind CSS v4**, and **shadcn/ui**. Every page is rendered to static HTML,
-and the theme toggle is the only hydrated React component, so the content stays
-usable without JavaScript.
+**Tailwind CSS v4**, and **shadcn/ui**. Every page is rendered to static HTML.
+The only client-side code is the theme toggle island and a small typed WebMCP
+script, so the content stays usable without JavaScript.
 
 ## Highlights
 
@@ -44,7 +44,8 @@ usable without JavaScript.
   from Simple Icons
 - SEO ready: canonical URL, Open Graph, Twitter cards, JSON-LD, sitemap, RSS,
   robots, web manifest, and generated icons
-- AI discovery ready: `llms.txt`, AI catalog, and WebMCP manifest
+- AI discovery generated at build time from the same typed profile and link
+  data: `llms.txt`, AI catalog, WebMCP manifest, and `links.json`
 - Deployed to GitHub Pages at
   [muhammad-fiaz.github.io/linkstack](https://muhammad-fiaz.github.io/linkstack/)
 
@@ -65,11 +66,12 @@ src/
   types/               # Shared TypeScript types
   validations/         # Zod schemas
   layouts/             # Base HTML/SEO shell
-  pages/               # Routes
+  pages/               # Routes and build-time endpoints (links.json, llms.txt)
+  scripts/             # Typed browser script for WebMCP tools
   stores/              # Zustand theme state
   styles/              # Tailwind v4 theme tokens and base styles
   site.config.ts       # Site URL, base path, repository metadata
-public/                # Icons, OG image, manifest, robots.txt, RSS, AI files
+public/                # Icons, OG image, manifest, and robots.txt
 ```
 
 ## Development
@@ -99,6 +101,10 @@ bun run format     # format
   non-HTTPS URLs, invalid `mailto:` links, duplicates, and unknown icons.
 - **Site metadata:** update `src/site.config.ts` and `astro.config.mjs`.
 - **Colors and design tokens:** edit the tokens in `src/styles/global.css`.
+- **AI discovery:** `llms.txt`, the AI catalog, the WebMCP manifest, and
+  `links.json` are generated from `src/data/profile.ts` and
+  `src/data/links.ts` by `src/lib/ai-discovery.ts`. Update the data, not the
+  generated files.
 
 > The site is configured for a project page at `/linkstack`. If you host it at a
 > different path or domain, update `site` and `base` in `astro.config.mjs`,
@@ -109,6 +115,10 @@ bun run format     # format
 Pushes to `main` deploy automatically through the GitHub Actions workflow in
 `.github/workflows/deploy.yml`. Enable **GitHub Pages → Build and deployment →
 GitHub Actions** in the repository settings.
+
+`bun run build` writes the generated discovery routes to `dist/`:
+`llms.txt`, `links.json`, `.well-known/ai-catalog.json`, and
+`.well-known/webmcp.json`.
 
 ## License
 

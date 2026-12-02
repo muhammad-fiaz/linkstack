@@ -21,5 +21,6 @@ export const profileSchema = z.object({
   siteName: z.string().min(1).max(40),
   siteTitle: z.string().min(1).max(80),
   siteDescription: z.string().min(1).max(200),
+  aiSummary: z.string().min(1).max(400),
   twitterHandle: z.string().regex(/^@[A-Za-z0-9_]{1,15}$/),
 })

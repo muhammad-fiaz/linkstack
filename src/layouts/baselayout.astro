@@ -195,7 +195,9 @@ const structuredData = {
       href={withBase("/.well-known/webmcp.json")}
       title="WebMCP manifest"
     />
-    <script is:inline src={withBase("/scripts/webmcp.js")} defer></script>
+    <script>
+      import "@/scripts/webmcp"
+    </script>
     <meta name="color-scheme" content="light dark" />
     <meta name="application-name" content={profile.siteName} />
     <meta name="apple-mobile-web-app-title" content={profile.siteName} />

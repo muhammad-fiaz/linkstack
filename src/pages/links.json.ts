@@ -1,37 +1,8 @@
 import type { APIRoute } from "astro"
 
-import { exploreLinks, socialLinks, supportLinks } from "@/data/links"
-import { profile } from "@/data/profile"
+import { getLinksPayload } from "@/lib/public-data"
 
-export const GET: APIRoute = () => {
-  const body = {
-    profile: {
-      name: profile.name,
-      role: profile.role,
-      intro: profile.intro,
-      email: profile.email,
-      website: "https://muhammadfiaz.com",
-    },
-    links: {
-      support: supportLinks.map(({ title, description, href }) => ({
-        title,
-        description,
-        href,
-      })),
-      explore: exploreLinks.map(({ title, description, href }) => ({
-        title,
-        description,
-        href,
-      })),
-      social: socialLinks.map(({ title, description, href }) => ({
-        title,
-        description,
-        href,
-      })),
-    },
-  }
-
-  return new Response(JSON.stringify(body), {
+export const GET: APIRoute = () =>
+  new Response(JSON.stringify(getLinksPayload()), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   })
-}

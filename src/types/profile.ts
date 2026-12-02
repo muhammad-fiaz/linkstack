@@ -8,5 +8,6 @@ export interface Profile {
   siteName: string
   siteTitle: string
   siteDescription: string
+  aiSummary: string
   twitterHandle: string
 }
