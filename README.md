@@ -1,4 +1,4 @@
-<h1 align="center">🚀 LinkStack (v1.0.0)</h1>
+<h1 align="center">🚀 LinkStack (v2.0.0)</h1>
 
 <p align="center">
   <a href="https://github.com/muhammad-fiaz/linkstack/stargazers">
@@ -117,7 +117,7 @@ Pushes to `main` deploy automatically through the GitHub Actions workflow in `.g
 
 ## Contributing
 
-Issues and pull requests are welcome:
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
 - [Open an issue](https://github.com/muhammad-fiaz/linkstack/issues)
 - [Submit a pull request](https://github.com/muhammad-fiaz/linkstack/pulls)
