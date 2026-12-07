@@ -8,11 +8,13 @@ import { withBase } from "@/lib/paths"
 interface Props {
   title?: string
   description?: string
+  noindex?: boolean
 }
 
 const {
   title = profile.siteTitle,
   description = profile.siteDescription,
+  noindex = false,
 } = Astro.props
 
 const canonicalURL = new URL(withBase("/"), Astro.site ?? siteConfig.url)
@@ -118,6 +120,28 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
+    <style is:inline>
+      /* Baseline styles keep the page readable while the main stylesheet loads. */
+      html {
+        background-color: oklch(0.985 0.004 95);
+        color: oklch(0.21 0.014 240);
+      }
+      html.dark {
+        background-color: oklch(0.16 0.011 225);
+        color: oklch(0.955 0.004 90);
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+    </style>
+
     <script
       is:inline
       define:vars={{ themeStorageKey: siteConfig.themeStorageKey }}
@@ -148,14 +172,17 @@ const structuredData = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL.href} />
+    {!noindex && <link rel="canonical" href={canonicalURL.href} />}
     <link
       rel="sitemap"
       type="application/xml"
       title="Sitemap"
       href={withBase("/sitemap-index.xml")}
     />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow"}
+    />
     <meta name="author" content={profile.name} />
 
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
