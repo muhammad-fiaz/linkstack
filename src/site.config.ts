@@ -9,4 +9,8 @@ export const siteConfig: SiteConfig = {
   licenseUrl: "https://github.com/muhammad-fiaz/links/blob/main/LICENSE",
   authorUrl: "https://muhammadfiaz.com",
   themeStorageKey: "linkstack-theme",
+  googleAnalyticsId: "G-6BVYCRK57P",
+  googleTagManagerId: "GTM-P4M9T8ZR",
+  adsenseClientId: "ca-pub-2040560600290490",
+  clarityId: "z5vdzih779",
 }

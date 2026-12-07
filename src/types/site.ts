@@ -7,4 +7,8 @@ export interface SiteConfig {
   licenseUrl: string
   authorUrl: string
   themeStorageKey: string
+  googleAnalyticsId: string
+  googleTagManagerId: string
+  adsenseClientId: string
+  clarityId: string
 }
