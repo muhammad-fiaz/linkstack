@@ -2,7 +2,7 @@
 
 > Personal link hub for Muhammad Fiaz, a founder and full-stack developer building scalable software, developer tools, and modern web applications.
 
-Canonical page: https://muhammad-fiaz.github.io/links/
+Canonical page: https://muhammad-fiaz.github.io/linkstack/
 Author website: https://muhammadfiaz.com
 Contact: contact@muhammadfiaz.com
 
@@ -12,8 +12,8 @@ Muhammad Fiaz is a founder, full-stack developer, and open source maintainer. He
 
 ## Pages
 
-- [Links](https://muhammad-fiaz.github.io/links/): Support, explore, and social links in one page.
-- [Structured link data](https://muhammad-fiaz.github.io/links/links.json): Machine-readable profile and link list.
+- [Links](https://muhammad-fiaz.github.io/linkstack/): Support, explore, and social links in one page.
+- [Structured link data](https://muhammad-fiaz.github.io/linkstack/links.json): Machine-readable profile and link list.
 
 ## Explore
 
@@ -42,16 +42,13 @@ Muhammad Fiaz is a founder, full-stack developer, and open source maintainer. He
 
 ## Agent discovery
 
-- AI catalog: https://muhammad-fiaz.github.io/links/.well-known/ai-catalog.json
-- WebMCP manifest: https://muhammad-fiaz.github.io/links/.well-known/webmcp.json
-- RSS feed: https://muhammad-fiaz.github.io/links/rss.xml
-- Sitemap: https://muhammad-fiaz.github.io/links/sitemap-index.xml
-- Structured data: https://muhammad-fiaz.github.io/links/links.json
+- AI catalog: https://muhammad-fiaz.github.io/linkstack/.well-known/ai-catalog.json
+- WebMCP manifest: https://muhammad-fiaz.github.io/linkstack/.well-known/webmcp.json
+- RSS feed: https://muhammad-fiaz.github.io/linkstack/rss.xml
+- Sitemap: https://muhammad-fiaz.github.io/linkstack/sitemap-index.xml
+- Structured data: https://muhammad-fiaz.github.io/linkstack/links.json
 - Repository: https://github.com/muhammad-fiaz/linkstack
 
 ## Notes
 
-This site is static, read-only, and has no accounts or private data. Public links only. The source follows the repository guidance in `.agents/skills`:
-
-- `.agents/skills/modern-web-guidance`: current HTML, CSS, accessibility, theming, and agent discovery guidance.
-- `.agents/skills/shadcn`: component, design system, and registry conventions.
+This site is static, read-only, and has no accounts or private data. Public links only.

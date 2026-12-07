@@ -46,7 +46,7 @@ usable without JavaScript.
   robots, web manifest, and generated icons
 - AI discovery ready: `llms.txt`, AI catalog, and WebMCP manifest
 - Deployed to GitHub Pages at
-  [muhammad-fiaz.github.io/links](https://muhammad-fiaz.github.io/links/)
+  [muhammad-fiaz.github.io/linkstack](https://muhammad-fiaz.github.io/linkstack/)
 
 ## Design
 
@@ -60,7 +60,7 @@ the visitor prefers reduced motion.
 
 ```text
 src/
-  components/          # Astro UI + the React theme island
+  components/          # Astro UI + islands/ for hydrated components
   data/                # Profile, links, and icon paths
   types/               # Shared TypeScript types
   validations/         # Zod schemas
@@ -100,7 +100,7 @@ bun run format     # format
 - **Site metadata:** update `src/site.config.ts` and `astro.config.mjs`.
 - **Colors and design tokens:** edit the tokens in `src/styles/global.css`.
 
-> The site is configured for a project page at `/links`. If you host it at a
+> The site is configured for a project page at `/linkstack`. If you host it at a
 > different path or domain, update `site` and `base` in `astro.config.mjs`,
 > `src/site.config.ts`, and `public/manifest.webmanifest`.
 
@@ -109,11 +109,6 @@ bun run format     # format
 Pushes to `main` deploy automatically through the GitHub Actions workflow in
 `.github/workflows/deploy.yml`. Enable **GitHub Pages → Build and deployment →
 GitHub Actions** in the repository settings.
-
-`public/.nojekyll` is required. GitHub Pages runs Jekyll by default, and Jekyll
-ignores files and folders whose names start with an underscore. Astro emits its
-compiled assets into `_astro`, so without `.nojekyll` GitHub Pages would skip
-those files and the site would load without CSS or JavaScript. Do not remove it.
 
 ## License
 

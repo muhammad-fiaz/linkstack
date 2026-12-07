@@ -1,19 +1,19 @@
 {
   "version": "1.0.0",
   "name": "Muhammad Fiaz Links",
-  "url": "https://muhammad-fiaz.github.io/links/",
+  "url": "https://muhammad-fiaz.github.io/linkstack/",
   "description": "Read-only tools for discovering Muhammad Fiaz's public profile, website, and links.",
   "endpoints": {
-    "links": "/links/links.json",
-    "catalog": "/links/.well-known/ai-catalog.json",
-    "llms": "/links/llms.txt"
+    "links": "/linkstack/links.json",
+    "catalog": "/linkstack/.well-known/ai-catalog.json",
+    "llms": "/linkstack/llms.txt"
   },
   "tools": [
     {
       "name": "get_profile",
       "description": "Returns Muhammad Fiaz's public profile: name, role, short introduction, contact email, and author website.",
       "riskLevel": "low",
-      "endpoint": "/links/links.json",
+      "endpoint": "/linkstack/links.json",
       "method": "GET",
       "inputSchema": {
         "type": "object",
@@ -24,7 +24,7 @@
       "name": "get_links",
       "description": "Returns the public support, explore (including the website), and social links for Muhammad Fiaz, grouped by section.",
       "riskLevel": "low",
-      "endpoint": "/links/links.json",
+      "endpoint": "/linkstack/links.json",
       "method": "GET",
       "inputSchema": {
         "type": "object",
@@ -40,7 +40,7 @@
   ],
   "capabilities": ["json-response", "read-only"],
   "compliance": {
-    "robotsTxt": "/links/robots.txt",
+    "robotsTxt": "/linkstack/robots.txt",
     "dataPolicy": "Public profile and links only. No personal data is collected or exposed."
   }
 }

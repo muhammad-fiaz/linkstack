@@ -3,23 +3,23 @@
   "host": {
     "displayName": "Muhammad Fiaz",
     "identifier": "muhammad-fiaz.github.io",
-    "documentationUrl": "https://muhammad-fiaz.github.io/links/llms.txt",
-    "logoUrl": "https://muhammad-fiaz.github.io/links/icon-512.png"
+    "documentationUrl": "https://muhammad-fiaz.github.io/linkstack/llms.txt",
+    "logoUrl": "https://muhammad-fiaz.github.io/linkstack/icon-512.png"
   },
   "entries": [
     {
-      "identifier": "urn:air:muhammad-fiaz.github.io:links:dataset",
+      "identifier": "urn:air:muhammad-fiaz.github.io:linkstack:dataset",
       "displayName": "Muhammad Fiaz profile and portfolio dataset",
       "type": "application/json",
-      "url": "https://muhammad-fiaz.github.io/links/links.json",
+      "url": "https://muhammad-fiaz.github.io/linkstack/links.json",
       "description": "Public profile, website, and link list for Muhammad Fiaz.",
       "tags": ["profile", "website", "projects", "links", "public-data"]
     },
     {
-      "identifier": "urn:air:muhammad-fiaz.github.io:links:webmcp",
+      "identifier": "urn:air:muhammad-fiaz.github.io:linkstack:webmcp",
       "displayName": "Links WebMCP tools",
       "type": "application/json",
-      "url": "https://muhammad-fiaz.github.io/links/.well-known/webmcp.json",
+      "url": "https://muhammad-fiaz.github.io/linkstack/.well-known/webmcp.json",
       "description": "Read-only WebMCP tools for reading the profile and link list.",
       "tags": ["webmcp", "tools"]
     }
