@@ -43,8 +43,10 @@ export interface WebMcpManifest {
   description: string
   endpoints: {
     links: string
+    faq: string
     catalog: string
     llms: string
+    llmsFull: string
   }
   tools: WebMcpTool[]
   capabilities: string[]

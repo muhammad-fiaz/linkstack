@@ -6,6 +6,7 @@ import ProfileHeader from "@/components/ProfileHeader.astro"
 import SectionHeading from "@/components/SectionHeading.astro"
 import SiteHeader from "@/components/SiteHeader.astro"
 import SocialLink from "@/components/SocialLink.astro"
+import { faqs } from "@/data/faq"
 import { exploreLinks, socialLinks, supportLinks } from "@/data/links"
 import { profile } from "@/data/profile"
 import BaseLayout from "@/layouts/baselayout.astro"
@@ -74,6 +75,28 @@ import BaseLayout from "@/layouts/baselayout.astro"
               ))
             }
           </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-heading" class="flex flex-col gap-4">
+          <SectionHeading
+            id="faq-heading"
+            eyebrow="FAQ"
+            title="Good to know"
+          />
+          <dl class="grid gap-3 sm:grid-cols-2">
+            {
+              faqs.map((faq) => (
+                <div class="min-w-0 rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
+                  <dt class="text-sm font-semibold tracking-tight text-foreground sm:text-base">
+                    {faq.question}
+                  </dt>
+                  <dd class="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground [overflow-wrap:anywhere]">
+                    {faq.answer}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
         </section>
       </div>
     </main>

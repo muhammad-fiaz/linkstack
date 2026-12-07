@@ -1,3 +1,4 @@
+import type { FaqPayload } from "@/types/faq"
 import type { LinkGroup, LinksPayload } from "@/types/links"
 
 interface WebMcpToolResult {
@@ -27,7 +28,9 @@ const context =
 
 if (context && typeof context.provideContext === "function") {
   const dataUrl = new URL("links.json", document.baseURI)
+  const faqUrl = new URL("faq.json", document.baseURI)
   let pending: Promise<LinksPayload> | undefined
+  let faqPending: Promise<FaqPayload> | undefined
 
   const load = () => {
     pending ??= fetch(dataUrl).then((response) => {
@@ -41,6 +44,18 @@ if (context && typeof context.provideContext === "function") {
     })
 
     return pending
+  }
+
+  const loadFaq = () => {
+    faqPending ??= fetch(faqUrl).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load ${faqUrl.pathname}: ${response.status}`)
+      }
+
+      return response.json() as Promise<FaqPayload>
+    })
+
+    return faqPending
   }
 
   context.provideContext({
@@ -82,6 +97,19 @@ if (context && typeof context.provideContext === "function") {
 
           return {
             content: [{ type: "text", text: JSON.stringify(selected) }],
+          }
+        },
+      },
+      {
+        name: "get_faq",
+        description:
+          "Returns frequently asked questions and answers about Muhammad Fiaz, his work, contact details, and ways to support him.",
+        inputSchema: { type: "object", properties: {} },
+        execute: async () => {
+          const data = await loadFaq()
+
+          return {
+            content: [{ type: "text", text: JSON.stringify(data) }],
           }
         },
       },

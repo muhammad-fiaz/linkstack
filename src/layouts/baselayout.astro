@@ -2,6 +2,8 @@
 import "../styles/global.css"
 
 import { siteConfig } from "@/site.config"
+import { faqs } from "@/data/faq"
+import { allLinks } from "@/data/links"
 import { profile } from "@/data/profile"
 import { withBase } from "@/lib/paths"
 
@@ -41,6 +43,21 @@ const personId = `${pageUrl}#person`
 const websiteId = `${pageUrl}#website`
 const pageId = `${pageUrl}#webpage`
 const breadcrumbId = `${pageUrl}#breadcrumb`
+const faqId = `${pageUrl}#faq`
+const linksId = `${pageUrl}#links`
+const lastModified = new Date().toISOString()
+
+const knowsAbout = [
+  "TypeScript",
+  "Rust",
+  "Zig",
+  "Python",
+  "Go",
+  "Developer tools",
+  "AI systems",
+  "Web applications",
+  "Open source software",
+]
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -50,6 +67,7 @@ const structuredData = {
       "@id": websiteId,
       url: pageUrl,
       name: profile.siteName,
+      alternateName: `${profile.name} Links`,
       description: profile.siteDescription,
       inLanguage: "en",
       publisher: { "@id": personId },
@@ -61,9 +79,11 @@ const structuredData = {
       name: profile.siteTitle,
       description: profile.siteDescription,
       inLanguage: "en",
+      dateModified: lastModified,
       isPartOf: { "@id": websiteId },
       about: { "@id": personId },
       mainEntity: { "@id": personId },
+      hasPart: [{ "@id": linksId }, { "@id": faqId }],
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: ogImage.href,
@@ -71,6 +91,14 @@ const structuredData = {
         height: 630,
       },
       breadcrumb: { "@id": breadcrumbId },
+      keywords: [
+        "Muhammad Fiaz",
+        "links",
+        "portfolio",
+        "full-stack developer",
+        "open source",
+        ...knowsAbout,
+      ],
     },
     {
       "@type": "Person",
@@ -87,8 +115,9 @@ const structuredData = {
         height: 460,
       },
       email: `mailto:${profile.email}`,
-      jobTitle: "Founder & Full-Stack Developer",
-      description: profile.siteDescription,
+      jobTitle: profile.role,
+      description: profile.aiSummary,
+      knowsAbout,
       sameAs: socialProfiles,
     },
     {
@@ -98,7 +127,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "Home",
+          name: profile.name,
           item: siteConfig.authorUrl,
         },
         {
@@ -109,8 +138,42 @@ const structuredData = {
         },
       ],
     },
+    {
+      "@type": "ItemList",
+      "@id": linksId,
+      name: `Links for ${profile.name}`,
+      numberOfItems: allLinks.length,
+      itemListElement: allLinks.map((link, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: link.title,
+        description: link.description,
+        url: link.href,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": faqId,
+      url: pageUrl,
+      name: `Frequently asked questions about ${profile.name}`,
+      inLanguage: "en",
+      isPartOf: { "@id": pageId },
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
   ],
 }
+
+const structuredDataJson = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c",
+)
 ---
 
 <!doctype html>
@@ -173,6 +236,18 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalURL.href} />}
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={canonicalURL.href} />
+          <link rel="alternate" hreflang="x-default" href={canonicalURL.href} />
+          <meta
+            name="keywords"
+            content="Muhammad Fiaz, links, portfolio, full-stack developer, open source, TypeScript, Rust, Zig, Python, Go"
+          />
+        </>
+      )
+    }
     <link
       rel="sitemap"
       type="application/xml"
@@ -181,7 +256,11 @@ const structuredData = {
     />
     <meta
       name="robots"
-      content={noindex ? "noindex, nofollow" : "index, follow"}
+      content={
+        noindex
+          ? "noindex, nofollow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      }
     />
     <meta name="author" content={profile.name} />
 
@@ -209,6 +288,18 @@ const structuredData = {
       type="text/plain"
       href={withBase("/llms.txt")}
       title="LLM site description"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href={withBase("/llms-full.txt")}
+      title="LLM full site description"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      href={withBase("/faq.json")}
+      title="FAQ data"
     />
     <link
       rel="ai-catalog"
@@ -262,10 +353,9 @@ const structuredData = {
     <meta name="twitter:image" content={ogImage.href} />
     <meta name="twitter:image:alt" content={profile.siteTitle} />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(structuredData)}
-    />
+    {!noindex && (
+      <script type="application/ld+json" set:html={structuredDataJson} />
+    )}
 
     <slot name="head" />
   </head>

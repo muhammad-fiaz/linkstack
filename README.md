@@ -73,8 +73,8 @@ bun run build
 - Semantic, keyboard-friendly markup with a skip link, focus rings, and reduced-motion support
 - Zod-validated profile and link data at build time
 - Official Lucide icons plus brand marks from Simple Icons
-- SEO ready: canonical URL, Open Graph, Twitter cards, JSON-LD, sitemap, RSS, robots, web manifest, and generated icons
-- AI discovery generated at build time from the same typed profile and link data: `llms.txt`, AI catalog, WebMCP manifest, and `links.json`
+- SEO ready: canonical URL, Open Graph, Twitter cards, JSON-LD for the profile, links, breadcrumbs, and FAQ, sitemap, RSS, robots, web manifest, and generated icons
+- AI discovery generated at build time from the same typed profile, link, and FAQ data: `llms.txt`, `llms-full.txt`, `faq.json`, AI catalog, WebMCP manifest, and `links.json`
 - Deployed to GitHub Pages at [muhammad-fiaz.github.io/links](https://muhammad-fiaz.github.io/links/)
 
 ## Design
@@ -86,11 +86,11 @@ Above the `lg` breakpoint the page uses a split layout: a sticky profile panel s
 ```text
 src/
   components/          # Astro UI + islands/ for hydrated components
-  data/                # Profile, links, and icon paths
+  data/                # Profile, links, FAQ, and icon paths
   types/               # Shared TypeScript types
   validations/         # Zod schemas
   layouts/             # Base HTML/SEO shell
-  pages/               # Routes and build-time endpoints (links.json, llms.txt)
+  pages/               # Routes and build-time endpoints (links.json, faq.json, llms.txt)
   scripts/             # Typed browser script for WebMCP tools
   stores/              # Zustand theme state
   styles/              # Tailwind v4 theme tokens and base styles
@@ -102,9 +102,10 @@ public/                # Icons, OG image, manifest, and robots.txt
 
 - **Profile:** edit `src/data/profile.ts` (validated by `src/validations/profile.ts`).
 - **Links:** edit the arrays in `src/data/links.ts`; schema validation rejects non-HTTPS URLs, invalid `mailto:` links, duplicates, and unknown icons.
+- **FAQ:** edit `src/data/faq.ts` (validated by `src/validations/faq.ts`). The same questions power the page, the FAQPage schema, `llms.txt`, and `faq.json`.
 - **Site metadata:** update `src/site.config.ts` and `astro.config.mjs`.
 - **Colors and design tokens:** edit the tokens in `src/styles/global.css`.
-- **AI discovery:** `llms.txt`, the AI catalog, the WebMCP manifest, and `links.json` are generated from `src/data/profile.ts` and `src/data/links.ts` by `src/lib/ai-discovery.ts`. Update the data, not the generated files.
+- **AI discovery:** `llms.txt`, `llms-full.txt`, `faq.json`, the AI catalog, the WebMCP manifest, and `links.json` are generated from `src/data/profile.ts`, `src/data/links.ts`, and `src/data/faq.ts` by `src/lib/ai-discovery.ts`. Update the data, not the generated files.
 
 > The site is configured for a project page at `/links`. If you host it at a different path or domain, update `site` and `base` in `astro.config.mjs`, `src/site.config.ts`, and `public/manifest.webmanifest`.
 
@@ -113,7 +114,7 @@ public/                # Icons, OG image, manifest, and robots.txt
 Pushes to `main` deploy automatically through the GitHub Actions workflow in `.github/workflows/deploy.yml`. Enable **GitHub Pages → Build and deployment → GitHub Actions** in the repository settings.
 
 `bun run build` writes the generated discovery routes to `dist/`:
-`llms.txt`, `links.json`, `.well-known/ai-catalog.json`, and `.well-known/webmcp.json`.
+`llms.txt`, `llms-full.txt`, `faq.json`, `links.json`, `.well-known/ai-catalog.json`, and `.well-known/webmcp.json`.
 
 ## Contributing
 

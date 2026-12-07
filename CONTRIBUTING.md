@@ -40,12 +40,13 @@ bun run build
 
 - `src/data/profile.ts`: profile and site copy
 - `src/data/links.ts`: Support, Explore, and social links
+- `src/data/faq.ts`: FAQ questions and answers
 - `src/layouts/baselayout.astro`: HTML shell, metadata, and structured data
 - `src/pages/index.astro`: page layout
 - `src/pages/404.astro`: not-found page for GitHub Pages
 - `src/components/`: Astro components and React islands
 - `src/scripts/webmcp.ts`: typed WebMCP browser script
-- `src/lib/ai-discovery.ts`: generated `llms.txt`, AI catalog, and WebMCP manifest
+- `src/lib/ai-discovery.ts`: generated `llms.txt`, `llms-full.txt`, `faq.json`, AI catalog, and WebMCP manifest
 - `src/styles/global.css`: Tailwind theme tokens and base styles
 - `public/`: icons, Open Graph image, manifest, and robots.txt
 

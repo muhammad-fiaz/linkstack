@@ -3,8 +3,10 @@ Allow: /
 
 # AI discovery
 # LLM description: https://muhammad-fiaz.github.io/links/llms.txt
+# Full LLM description: https://muhammad-fiaz.github.io/links/llms-full.txt
 # AI catalog: https://muhammad-fiaz.github.io/links/.well-known/ai-catalog.json
 # WebMCP manifest: https://muhammad-fiaz.github.io/links/.well-known/webmcp.json
+# FAQ data: https://muhammad-fiaz.github.io/links/faq.json
 # RSS feed: https://muhammad-fiaz.github.io/links/rss.xml
 
 Sitemap: https://muhammad-fiaz.github.io/links/sitemap-index.xml
