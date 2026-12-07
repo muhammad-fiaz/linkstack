@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite"
 // https://astro.build/config
 export default defineConfig({
   site: "https://muhammad-fiaz.github.io",
-  base: "/linkstack",
+  base: "/links",
   trailingSlash: "always",
   integrations: [react(), sitemap()],
   image: {

@@ -16,13 +16,13 @@ Thanks for your interest in improving LinkStack. This guide covers local setup, 
 ## Local setup
 
 ```bash
-git clone https://github.com/muhammad-fiaz/linkstack.git
-cd linkstack
+git clone https://github.com/muhammad-fiaz/links.git
+cd links
 bun install
 bun run dev
 ```
 
-The dev server prints the local URL. The site is configured for the `/linkstack` base path.
+The dev server prints the local URL. The site is configured for the `/links` base path.
 
 ## Checks
 

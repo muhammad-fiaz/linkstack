@@ -1,20 +1,20 @@
 <h1 align="center">🚀 LinkStack (v2.0.0)</h1>
 
 <p align="center">
-  <a href="https://github.com/muhammad-fiaz/linkstack/stargazers">
-    <img src="https://img.shields.io/github/stars/muhammad-fiaz/linkstack?style=for-the-badge" alt="GitHub Stars"/>
+  <a href="https://github.com/muhammad-fiaz/links/stargazers">
+    <img src="https://img.shields.io/github/stars/muhammad-fiaz/links?style=for-the-badge" alt="GitHub Stars"/>
   </a>
-  <a href="https://github.com/muhammad-fiaz/linkstack/network/members">
-    <img src="https://img.shields.io/github/forks/muhammad-fiaz/linkstack?style=for-the-badge" alt="GitHub Forks"/>
+  <a href="https://github.com/muhammad-fiaz/links/network/members">
+    <img src="https://img.shields.io/github/forks/muhammad-fiaz/links?style=for-the-badge" alt="GitHub Forks"/>
   </a>
-  <a href="https://github.com/muhammad-fiaz/linkstack/issues">
-    <img src="https://img.shields.io/github/issues/muhammad-fiaz/linkstack?style=for-the-badge" alt="Issues"/>
+  <a href="https://github.com/muhammad-fiaz/links/issues">
+    <img src="https://img.shields.io/github/issues/muhammad-fiaz/links?style=for-the-badge" alt="Issues"/>
   </a>
-  <a href="https://github.com/muhammad-fiaz/linkstack/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/muhammad-fiaz/linkstack?style=for-the-badge" alt="License"/>
+  <a href="https://github.com/muhammad-fiaz/links/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/muhammad-fiaz/links?style=for-the-badge" alt="License"/>
   </a>
-  <a href="https://github.com/muhammad-fiaz/linkstack/commits/main">
-    <img src="https://img.shields.io/github/last-commit/muhammad-fiaz/linkstack?style=for-the-badge" alt="Last Commit"/>
+  <a href="https://github.com/muhammad-fiaz/links/commits/main">
+    <img src="https://img.shields.io/github/last-commit/muhammad-fiaz/links?style=for-the-badge" alt="Last Commit"/>
   </a>
 </p>
 
@@ -75,7 +75,7 @@ bun run build
 - Official Lucide icons plus brand marks from Simple Icons
 - SEO ready: canonical URL, Open Graph, Twitter cards, JSON-LD, sitemap, RSS, robots, web manifest, and generated icons
 - AI discovery generated at build time from the same typed profile and link data: `llms.txt`, AI catalog, WebMCP manifest, and `links.json`
-- Deployed to GitHub Pages at [muhammad-fiaz.github.io/linkstack](https://muhammad-fiaz.github.io/linkstack/)
+- Deployed to GitHub Pages at [muhammad-fiaz.github.io/links](https://muhammad-fiaz.github.io/links/)
 
 ## Design
 
@@ -106,7 +106,7 @@ public/                # Icons, OG image, manifest, and robots.txt
 - **Colors and design tokens:** edit the tokens in `src/styles/global.css`.
 - **AI discovery:** `llms.txt`, the AI catalog, the WebMCP manifest, and `links.json` are generated from `src/data/profile.ts` and `src/data/links.ts` by `src/lib/ai-discovery.ts`. Update the data, not the generated files.
 
-> The site is configured for a project page at `/linkstack`. If you host it at a different path or domain, update `site` and `base` in `astro.config.mjs`, `src/site.config.ts`, and `public/manifest.webmanifest`.
+> The site is configured for a project page at `/links`. If you host it at a different path or domain, update `site` and `base` in `astro.config.mjs`, `src/site.config.ts`, and `public/manifest.webmanifest`.
 
 ## Deployment
 
@@ -119,14 +119,14 @@ Pushes to `main` deploy automatically through the GitHub Actions workflow in `.g
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-- [Open an issue](https://github.com/muhammad-fiaz/linkstack/issues)
-- [Submit a pull request](https://github.com/muhammad-fiaz/linkstack/pulls)
+- [Open an issue](https://github.com/muhammad-fiaz/links/issues)
+- [Submit a pull request](https://github.com/muhammad-fiaz/links/pulls)
 
 ## Support
 
 If this project helped you, please star the repository:
 
-https://github.com/muhammad-fiaz/linkstack
+https://github.com/muhammad-fiaz/links
 
 ## License
 

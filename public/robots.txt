@@ -2,9 +2,9 @@ User-agent: *
 Allow: /
 
 # AI discovery
-# LLM description: https://muhammad-fiaz.github.io/linkstack/llms.txt
-# AI catalog: https://muhammad-fiaz.github.io/linkstack/.well-known/ai-catalog.json
-# WebMCP manifest: https://muhammad-fiaz.github.io/linkstack/.well-known/webmcp.json
-# RSS feed: https://muhammad-fiaz.github.io/linkstack/rss.xml
+# LLM description: https://muhammad-fiaz.github.io/links/llms.txt
+# AI catalog: https://muhammad-fiaz.github.io/links/.well-known/ai-catalog.json
+# WebMCP manifest: https://muhammad-fiaz.github.io/links/.well-known/webmcp.json
+# RSS feed: https://muhammad-fiaz.github.io/links/rss.xml
 
-Sitemap: https://muhammad-fiaz.github.io/linkstack/sitemap-index.xml
+Sitemap: https://muhammad-fiaz.github.io/links/sitemap-index.xml
